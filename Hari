@@ -1,0 +1,102 @@
+class Account:
+   def __init__(self, acc_no, name, acc_type, balance):
+       self.acc_no = acc_no
+       self.name = name
+       self.acc_type = acc_type
+       self.balance = balance
+
+   def deposit(self, amount):
+       if amount > 0:
+           self.balance += amount
+           print("Deposit successful!")
+       else:
+           print("Invalid amount!")
+
+   def withdraw(self, amount):
+       if amount <= self.balance:
+           self.balance -= amount
+           print("Withdrawal successful!")
+       else:
+           print("Insufficient balance!")
+
+   def display(self):
+       print(f"Acc No: {self.acc_no}, Name: {self.name}, Type: {self.acc_type}, Balance: {self.balance}")
+
+
+accounts = {}   # {acc_no: Account object}
+
+# Create Account
+def create_account():
+   acc_no = int(input("Enter Account Number: "))
+   name = input("Enter Name: ")
+   acc_type = input("Enter Account Type(Savings/Current): ")
+   balance = float(input("Enter Balance: "))
+
+   if acc_no in accounts:
+       print("Account already exists!")
+   else:
+       acc = Account(acc_no, name, acc_type, balance)
+       accounts[acc_no] = acc
+       print("Account created successfully!")
+
+# View Accounts
+def view_accounts():
+   if not accounts:
+       print("No accounts found!")
+   else:
+       for acc in accounts.values():
+           acc.display()
+
+# Deposit
+def deposit():
+   acc_no = int(input("Enter Account Number: "))
+   amount = float(input("Enter Amount: "))
+
+   if acc_no in accounts:
+       accounts[acc_no].deposit(amount)
+   else:
+       print("Account not found!")
+
+# Withdraw
+def withdraw():
+   acc_no = int(input("Enter Account Number: "))
+   amount = float(input("Enter Amount: "))
+
+   if acc_no in accounts:
+       accounts[acc_no].withdraw(amount)
+   else:
+       print("Account not found!")
+
+# Main Menu
+while True:
+   print("\n--- SMART BANKING SYSTEM ---")
+   print("1. Create Account")
+   print("2. View Accounts")
+   print("3. Deposit")
+   print("4. Withdraw")
+   print("5. Exit")
+
+   choice = input("Enter choice: ")
+
+   if choice == '1':
+       create_account()
+   elif choice == '2':
+       view_accounts()
+   elif choice == '3':
+       deposit()
+   elif choice == '4':
+       withdraw()
+   elif choice == '5':
+       print("Thank you ")
+       break
+   else:
+       print("Invalid choice!")
+
+ 
+
+ 
+
+ 
+
+ 
+
